@@ -1,4 +1,4 @@
-import { Component, createSignal, createEffect, Show } from "solid-js";
+import { Component, createSignal, createEffect, onCleanup, Show } from "solid-js";
 import { Menu, Store } from "lucide-solid";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { LoginPage } from "./components/LoginPage";
@@ -30,6 +30,20 @@ const AuthenticatedApp: Component = () => {
   // Super admin lands on their own screen; everyone else starts at POS
   const [activeTab, setActiveTab] = createSignal(isSuperAdmin() ? "superadmin" : "pos");
   const [mobileNavOpen, setMobileNavOpen] = createSignal(false);
+  const [isNavigating, setIsNavigating] = createSignal(false);
+  let navTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const switchTab = (tab: string) => {
+    if (tab === activeTab()) return;
+    setActiveTab(tab);
+    setIsNavigating(true);
+    if (navTimer) clearTimeout(navTimer);
+    navTimer = setTimeout(() => setIsNavigating(false), 250);
+  };
+
+  onCleanup(() => {
+    if (navTimer) clearTimeout(navTimer);
+  });
 
   createEffect(() => {
     if (isSuperAdmin() && activeTab() !== "superadmin") {
@@ -48,10 +62,20 @@ const AuthenticatedApp: Component = () => {
 
   return (
     <div class="flex h-dvh w-full overflow-hidden bg-slate-100">
+      <Show when={isNavigating()}>
+        <div
+          role="progressbar"
+          aria-label="Navigating"
+          class="fixed top-0 left-0 right-0 z-50 h-1 bg-emerald-500/20 overflow-hidden pointer-events-none"
+        >
+          <div class="h-full w-full bg-emerald-500 animate-pulse origin-left" />
+        </div>
+      </Show>
+
       {/* Sidebar Navigation */}
       <Sidebar
         activeTab={activeTab()}
-        setActiveTab={setActiveTab}
+        setActiveTab={switchTab}
         isOpen={mobileNavOpen()}
         onClose={() => setMobileNavOpen(false)}
       />
