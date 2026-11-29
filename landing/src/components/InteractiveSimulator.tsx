@@ -267,20 +267,20 @@ export const InteractiveSimulator: Component = () => {
                   <MessageCircle class="w-4 h-4 text-emerald-400" />
                 </div>
                 <Show when={sendWhatsapp()}>
-                  <div class="grid grid-cols-2 gap-2 pt-1">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                     <input
                       type="text"
                       placeholder="Buyer Name"
                       value={buyerName()}
                       onInput={(e) => setBuyerName(e.currentTarget.value)}
-                      class="w-full p-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-white"
+                      class="w-full p-2.5 sm:p-2 rounded-lg bg-slate-900 border border-slate-800 text-base sm:text-xs text-white"
                     />
                     <input
                       type="tel"
                       placeholder="WhatsApp Mobile"
                       value={buyerPhone()}
                       onInput={(e) => setBuyerPhone(e.currentTarget.value)}
-                      class="w-full p-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-white font-mono"
+                      class="w-full p-2.5 sm:p-2 rounded-lg bg-slate-900 border border-slate-800 text-base sm:text-xs text-white font-mono"
                     />
                   </div>
                 </Show>
@@ -323,7 +323,8 @@ export const InteractiveSimulator: Component = () => {
                     <div class="flex items-center gap-1.5 shrink-0">
                       <button
                         onClick={() => updateQuantity(item.product.id, -1)}
-                        class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center font-bold"
+                        aria-label="Decrease quantity"
+                        class="w-9 h-9 sm:w-6 sm:h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center font-bold"
                       >
                         <Minus class="w-3 h-3" />
                       </button>
@@ -332,15 +333,17 @@ export const InteractiveSimulator: Component = () => {
                       </span>
                       <button
                         onClick={() => updateQuantity(item.product.id, 1)}
-                        class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center font-bold"
+                        aria-label="Increase quantity"
+                        class="w-9 h-9 sm:w-6 sm:h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center font-bold"
                       >
                         <Plus class="w-3 h-3" />
                       </button>
                       <button
                         onClick={() => removeItem(item.product.id)}
-                        class="p-1 text-slate-500 hover:text-rose-400 ml-1"
+                        aria-label="Remove item"
+                        class="min-w-9 min-h-9 sm:min-w-0 sm:min-h-0 flex items-center justify-center p-1 text-slate-500 hover:text-rose-400 ml-1"
                       >
-                        <Trash2 class="w-3.5 h-3.5" />
+                        <Trash2 class="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                       </button>
                     </div>
                   </div>

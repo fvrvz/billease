@@ -242,11 +242,11 @@ export const CustomerKhata: Component = () => {
       </Show>
 
         {/* Pagination Bar */}
-        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
           <div>
             Showing <span class="font-bold text-slate-700">{customers().length === 0 ? 0 : (page() - 1) * pageSize() + 1}</span> to <span class="font-bold text-slate-700">{Math.min(page() * pageSize(), totalItems())}</span> of <span class="font-bold text-slate-700">{totalItems()}</span> customers
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
             <div class="flex items-center gap-1.5 text-xs text-slate-500">
               <span>Rows:</span>
               <select
@@ -286,15 +286,15 @@ export const CustomerKhata: Component = () => {
 
       {/* Add Customer Modal */}
       <Show when={showAddCustModal()}>
-        <div class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+        <div class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-3 sm:p-4">
+          <div class="bg-white rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 shadow-xl border border-slate-200 space-y-4">
             
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                 <UserPlus class="w-5 h-5 text-emerald-600" />
                 Add New Khata Customer
               </h3>
-              <button onClick={() => setShowAddCustModal(false)} class="text-slate-400 hover:text-slate-600 font-bold">
+              <button onClick={() => setShowAddCustModal(false)} aria-label="Close modal" class="min-w-10 min-h-10 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 font-bold">
                 ✕
               </button>
             </div>

@@ -6,6 +6,10 @@
   }
   html {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
   }
   code, pre, kbd {
     font-family: 'JetBrains Mono', monospace;
