@@ -31,7 +31,7 @@ export const Hero: Component<HeroProps> = (props) => {
         </div>
 
         {/* Main Heading */}
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.08] max-w-5xl mx-auto">
+        <h1 class="text-[clamp(2rem,5vw+0.75rem,4.5rem)] font-black text-white tracking-tight leading-[1.08] max-w-5xl mx-auto">
           Retail Billing at the Speed of Light.{" "}
           <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-200 bg-clip-text text-transparent">
             Zero Hardware Lock-in.
@@ -88,18 +88,18 @@ export const Hero: Component<HeroProps> = (props) => {
         <div class="mt-14 relative max-w-5xl mx-auto rounded-3xl p-2 sm:p-3 bg-gradient-to-b from-slate-700/40 via-slate-800/20 to-transparent border border-slate-700/60 shadow-2xl backdrop-blur-xl">
           <div class="rounded-2xl bg-slate-900 overflow-hidden border border-slate-800 shadow-inner">
             {/* Mock Top bar */}
-            <div class="px-4 py-3 bg-slate-950/90 border-b border-slate-800/80 flex items-center justify-between text-xs">
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block" />
-                <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
-                <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" />
-                <span class="ml-2 font-mono text-[11px] text-slate-400">billease.app/pos — Counter #1</span>
+            <div class="px-3 sm:px-4 py-3 bg-slate-950/90 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block shrink-0" />
+                <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block shrink-0" />
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block shrink-0" />
+                <span class="ml-1 sm:ml-2 font-mono text-xs text-slate-400 truncate">billease.app/pos — Counter #1</span>
               </div>
-              <div class="flex items-center gap-3 text-slate-400 font-mono text-[11px]">
+              <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-slate-400 font-mono text-xs">
                 <span class="text-emerald-400 font-bold">● ONLINE</span>
-                <span>F2 Search</span>
-                <span>F4 Cash</span>
-                <span>F5 UPI</span>
+                <span class="hidden sm:inline">F2 Search</span>
+                <span class="hidden sm:inline">F4 Cash</span>
+                <span class="hidden sm:inline">F5 UPI</span>
               </div>
             </div>
 

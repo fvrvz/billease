@@ -12,11 +12,14 @@ import {
   ChevronRight,
   Store,
   Users,
+  X,
 } from "lucide-solid";
 
 interface SidebarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  isOpen?: boolean;
+  onClose?: () => void;
 }
 
 interface NavItem {
@@ -74,10 +77,23 @@ export const Sidebar: Component<SidebarProps> = (props) => {
   };
 
   return (
-    <aside class="w-60 shrink-0 bg-slate-900 flex flex-col h-full shadow-xl select-none z-20 overflow-hidden">
-      {/* Brand */}
-      <div class="px-5 py-5 border-b border-slate-800">
-        <div class="flex items-center gap-3">
+    <>
+      {/* Mobile Backdrop */}
+      <Show when={props.isOpen}>
+        <div
+          class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-30 md:hidden"
+          onClick={() => props.onClose?.()}
+        />
+      </Show>
+
+      <aside
+        class={`fixed inset-y-0 left-0 z-40 w-64 md:w-60 shrink-0 bg-slate-900 flex flex-col h-full shadow-xl select-none overflow-hidden transition-transform duration-200 md:static md:translate-x-0 ${
+          props.isOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        {/* Brand */}
+        <div class="px-4 sm:px-5 py-4 sm:py-5 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
           <Show
             when={tenant()?.logoUrl}
             fallback={
@@ -100,23 +116,34 @@ export const Sidebar: Component<SidebarProps> = (props) => {
             <p class="text-white font-bold text-sm leading-tight truncate">
               {isSuperAdmin() ? "Billease Platform" : tenant()?.name || "Billease"}
             </p>
-            <p class="text-slate-400 text-[11px] truncate">
-              {isSuperAdmin()
-                ? "Super Admin Console"
-                : `${tenant()?.city ? `${tenant()?.city} · ` : ""}${
-                    tenant()?.hasGst ? "GST Registered" : "Unregistered"
-                  }`}
-            </p>
+              <p class="text-slate-400 text-[11px] truncate">
+                {isSuperAdmin()
+                  ? "Super Admin Console"
+                  : `${tenant()?.city ? `${tenant()?.city} · ` : ""}${
+                      tenant()?.hasGst ? "GST Registered" : "Unregistered"
+                    }`}
+              </p>
+            </div>
           </div>
+          <button
+            type="button"
+            onClick={() => props.onClose?.()}
+            aria-label="Close navigation menu"
+            class="md:hidden min-w-10 min-h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 shrink-0"
+          >
+            <X class="w-5 h-5" />
+          </button>
         </div>
-      </div>
 
       {/* Navigation */}
       <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
         {navItems.map((item) => (          <Show when={isVisible(item)}>
             <button
-              onClick={() => props.setActiveTab(item.id)}
-              class={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group ${
+              onClick={() => {
+                props.setActiveTab(item.id);
+                props.onClose?.();
+              }}
+              class={`w-full flex items-center gap-3 px-3 py-2.5 min-h-11 rounded-xl text-sm font-medium transition-all group ${
                 props.activeTab === item.id
                   ? item.superAdminOnly
                     ? "bg-purple-600 text-white shadow-sm"
@@ -167,12 +194,13 @@ export const Sidebar: Component<SidebarProps> = (props) => {
         </div>
         <button
           onClick={handleLogout}
-          class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-rose-950/40 text-sm font-medium transition-all"
+          class="w-full flex items-center gap-2.5 px-3 py-2.5 min-h-11 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-rose-950/40 text-sm font-medium transition-all"
         >
           <LogOut class="w-4 h-4" />
           Sign Out
         </button>
       </div>
     </aside>
+    </>
   );
 };

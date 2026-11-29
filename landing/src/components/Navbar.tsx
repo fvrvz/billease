@@ -31,9 +31,9 @@ export const Navbar: Component<NavbarProps> = (props) => {
   return (
     <header
       class={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled()
-          ? "bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 py-3 shadow-xl"
-          : "bg-transparent py-5"
+        scrolled() || mobileMenuOpen()
+          ? "bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 py-3 shadow-xl"
+          : "bg-transparent py-4 sm:py-5"
       }`}
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -83,7 +83,7 @@ export const Navbar: Component<NavbarProps> = (props) => {
           </nav>
 
           {/* Action Buttons */}
-          <div class="hidden sm:flex items-center gap-3">
+          <div class="hidden md:flex items-center gap-3">
             <a
               href="https://github.com/fvrvz/billease"
               target="_blank"
@@ -117,13 +117,14 @@ export const Navbar: Component<NavbarProps> = (props) => {
           <div class="md:hidden flex items-center gap-2">
             <button
               onClick={props.onOpenDemo}
-              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700"
+              class="min-h-11 px-3 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700"
             >
               Demo
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen())}
-              class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
+              aria-label="Toggle navigation menu"
+              class="min-w-11 min-h-11 flex items-center justify-center text-slate-300 hover:text-white rounded-lg hover:bg-slate-800"
             >
               <Show when={mobileMenuOpen()} fallback={<Menu class="w-6 h-6" />}>
                 <X class="w-6 h-6" />

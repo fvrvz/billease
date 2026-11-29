@@ -17,8 +17,8 @@ export const UpiQrModal: Component<UpiQrModalProps> = (props) => {
   };
 
   return (
-    <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4 border border-slate-200 animate-in fade-in zoom-in duration-150">
+    <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+      <div class="bg-white rounded-3xl max-w-sm w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 shadow-2xl text-center space-y-4 border border-slate-200 animate-in fade-in zoom-in duration-150">
         
         {/* Top Header */}
         <div class="flex items-center justify-between pb-2 border-b border-slate-100">
@@ -26,7 +26,7 @@ export const UpiQrModal: Component<UpiQrModalProps> = (props) => {
             <QrCode class="w-4 h-4" />
             <span>Dynamic UPI QR</span>
           </div>
-          <button onClick={props.onClose} class="text-slate-400 hover:text-slate-600 font-bold text-sm">
+          <button onClick={props.onClose} aria-label="Close modal" class="min-w-10 min-h-10 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 font-bold text-sm">
             ✕
           </button>
         </div>
