@@ -95,11 +95,12 @@ export const DocsSection: Component = () => {
 
                 <div class="space-y-3">
                   <p class="text-xs font-bold text-slate-200">1. Clone the repository and navigate into the project:</p>
-                  <div class="relative bg-slate-950 rounded-xl p-4 border border-slate-800 font-mono text-xs text-emerald-400">
-                    <code>git clone https://github.com/fvrvz/billease.git && cd billease</code>
+                  <div class="relative bg-slate-950 rounded-xl p-3 sm:p-4 pr-12 border border-slate-800 font-mono text-xs text-emerald-400 overflow-x-auto">
+                    <code class="whitespace-nowrap">git clone https://github.com/fvrvz/billease.git && cd billease</code>
                     <button
                       onClick={() => copyToClipboard("git clone https://github.com/fvrvz/billease.git && cd billease", 1)}
-                      class="absolute right-3 top-3 p-1.5 text-slate-400 hover:text-white rounded bg-slate-900"
+                      aria-label="Copy command"
+                      class="absolute right-2.5 top-2.5 min-w-9 min-h-9 flex items-center justify-center text-slate-400 hover:text-white rounded bg-slate-900"
                     >
                       <Show when={copiedIndex() === 1} fallback={<Copy class="w-4 h-4" />}>
                         <Check class="w-4 h-4 text-emerald-400" />
@@ -193,44 +194,44 @@ export const DocsSection: Component = () => {
                 </div>
 
                 <div class="space-y-2">
-                  <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between font-mono text-xs">
-                    <div class="flex items-center gap-3">
-                      <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 font-bold">POST</span>
-                      <span class="text-white">/api/auth/login</span>
+                  <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                      <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 font-bold shrink-0">POST</span>
+                      <span class="text-white break-all">/api/auth/login</span>
                     </div>
-                    <span class="text-slate-400 text-[11px]">Authenticate cashier or store owner</span>
+                    <span class="text-slate-400 text-xs">Authenticate cashier or store owner</span>
                   </div>
 
-                  <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between font-mono text-xs">
-                    <div class="flex items-center gap-3">
-                      <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">GET</span>
-                      <span class="text-white">/api/tenants/:id/products</span>
+                  <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                      <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold shrink-0">GET</span>
+                      <span class="text-white break-all">/api/tenants/:id/products</span>
                     </div>
-                    <span class="text-slate-400 text-[11px]">List products (paged, search & inStock filters)</span>
+                    <span class="text-slate-400 text-xs">List products (paged, search & inStock filters)</span>
                   </div>
 
-                  <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between font-mono text-xs">
-                    <div class="flex items-center gap-3">
-                      <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 font-bold">POST</span>
-                      <span class="text-white">/api/tenants/:id/invoices</span>
+                  <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                      <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 font-bold shrink-0">POST</span>
+                      <span class="text-white break-all">/api/tenants/:id/invoices</span>
                     </div>
-                    <span class="text-slate-400 text-[11px]">Create invoice, calculate GST, deduct stock</span>
+                    <span class="text-slate-400 text-xs">Create invoice, calculate GST, deduct stock</span>
                   </div>
 
-                  <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between font-mono text-xs">
-                    <div class="flex items-center gap-3">
-                      <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">GET</span>
-                      <span class="text-white">/api/tenants/:id/sales/overview</span>
+                  <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                      <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold shrink-0">GET</span>
+                      <span class="text-white break-all">/api/tenants/:id/sales/overview</span>
                     </div>
-                    <span class="text-slate-400 text-[11px]">KPI aggregates (Cash, UPI, Khata, Card)</span>
+                    <span class="text-slate-400 text-xs">KPI aggregates (Cash, UPI, Khata, Card)</span>
                   </div>
 
-                  <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between font-mono text-xs">
-                    <div class="flex items-center gap-3">
-                      <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">GET</span>
-                      <span class="text-white">/api/tenants/:id/users</span>
+                  <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                      <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold shrink-0">GET</span>
+                      <span class="text-white break-all">/api/tenants/:id/users</span>
                     </div>
-                    <span class="text-slate-400 text-[11px]">Store staff & cashier roster management</span>
+                    <span class="text-slate-400 text-xs">Store staff & cashier roster management</span>
                   </div>
                 </div>
               </div>
@@ -280,7 +281,7 @@ export const DocsSection: Component = () => {
                   </p>
                 </div>
 
-                <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 space-y-2">
+                <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 space-y-2 overflow-x-auto">
                   <p class="text-emerald-400 font-bold"># Environment Variables (.env)</p>
                   <p>DATABASE_URL=jdbc:postgresql://db:5432/billease_db</p>
                   <p>DATABASE_USER=postgres</p>

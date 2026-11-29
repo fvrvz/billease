@@ -73,13 +73,14 @@ export const BookDemoModal: Component<BookDemoModalProps> = (props) => {
 
   return (
     <Show when={props.isOpen}>
-      <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl text-left relative my-8">
+      <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-5 sm:p-8 shadow-2xl text-left relative my-4 sm:my-8">
           
           {/* Close Button */}
           <button
             onClick={props.onClose}
-            class="absolute top-6 right-6 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            aria-label="Close modal"
+            class="absolute top-4 right-4 sm:top-6 sm:right-6 min-w-10 min-h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
           >
             <X class="w-5 h-5" />
           </button>
@@ -129,7 +130,7 @@ export const BookDemoModal: Component<BookDemoModalProps> = (props) => {
                 See how Billease runs on your existing printer and barcode setup.
               </p>
 
-              <form onSubmit={handleSubmit} class="mt-6 space-y-3.5 text-xs">
+              <form onSubmit={handleSubmit} class="mt-6 space-y-3.5 text-base sm:text-xs">
                 <div>
                   <label class="block font-bold text-slate-300 mb-1">Store / Retailer Name *</label>
                   <div class="relative">
