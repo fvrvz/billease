@@ -1,6 +1,6 @@
 import { Component, createSignal, Show } from 'solid-js';
 import { useAuth } from '../context/AuthContext';
-import { KeyRound, LogIn, ExternalLink, AlertCircle, Store } from 'lucide-solid';
+import { KeyRound, LogIn, ExternalLink, AlertCircle } from 'lucide-solid';
 
 export const LoginPage: Component = () => {
   const { loginWithCredentials, loginWithOidcRedirect, oidcConfig, setOidcConfig } = useAuth();
@@ -44,13 +44,15 @@ export const LoginPage: Component = () => {
 
         {/* Logo + Brand */}
         <div class="text-center mb-8">
-          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-600 to-emerald-400 shadow-2xl mb-4 p-0.5 shadow-emerald-500/25">
-            <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-              <Store class="w-8 h-8 text-emerald-400" />
-            </div>
-          </div>
-          <h1 class="text-3xl font-black text-white tracking-tight">Billease</h1>
-          <p class="text-emerald-300 text-sm mt-1">Indian Retail & POS Platform</p>
+          <h1 class="mb-2">
+            <img
+              src="/brands/billease-dark.svg"
+              alt="Billease"
+              width="210"
+              height="48"
+              class="mx-auto h-auto w-[clamp(9rem,65vw,185px)] max-w-full"
+            />
+          </h1>
         </div>
 
         {/* Login Card */}
