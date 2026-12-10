@@ -191,6 +191,14 @@ docker compose logs -f billease-backend
 docker compose logs -f billease-frontend
 ```
 
+## Brand Assets
+
+Transparent Billease wordmarks are maintained in [`frontend/public/brands/`](frontend/public/brands/) and [`landing/public/brands/`](landing/public/brands/). Use the regular SVG on light surfaces and the `-dark.svg` variant on dark surfaces.
+
+## CI/CD
+
+Pull requests and pushes to `develop` and `main` run independent frontend, landing-page, and Scala backend checks. Node/pnpm and sbt dependencies are cached from their lock/build files; the GitHub Pages deployment keeps its separate cached landing build.
+
 ---
 
 ## 📜 License
