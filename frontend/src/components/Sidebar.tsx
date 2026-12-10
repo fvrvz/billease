@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   LogOut,
   ChevronRight,
-  Store,
   Users,
   X,
 } from "lucide-solid";
@@ -93,38 +92,43 @@ export const Sidebar: Component<SidebarProps> = (props) => {
       >
         {/* Brand */}
         <div class="px-4 sm:px-5 py-4 sm:py-5 border-b border-slate-800 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-3 min-w-0">
           <Show
             when={tenant()?.logoUrl}
             fallback={
-              <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-emerald-400 p-0.5 flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0">
-                <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-                  <Store class="w-5 h-5 text-emerald-400" />
-                </div>
+              <div class="min-w-0 flex-1">
+                <img
+                  src="/brands/billease-dark.svg"
+                  alt="Billease"
+                  width="175"
+                  height="40"
+                  class="h-auto w-[clamp(7rem,45vw,144px)] max-w-full object-contain object-left"
+                />
+                <p class="mt-1 truncate text-[11px] text-slate-400">
+                  {isSuperAdmin() ? "Super Admin Console" : tenant()?.name || "Store workspace"}
+                </p>
               </div>
             }
           >
-            <div class="w-9 h-9 rounded-xl bg-white border border-slate-700/50 p-1 flex items-center justify-center overflow-hidden shadow shrink-0">
-              <img
-                src={tenant()?.logoUrl}
-                alt="Logo"
-                class="max-w-full max-h-full object-contain"
-              />
+            <div class="flex min-w-0 flex-1 items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-white border border-slate-700/50 p-1 flex items-center justify-center overflow-hidden shadow shrink-0">
+                <img
+                  src={tenant()?.logoUrl}
+                  alt={tenant()?.name || "Store logo"}
+                  class="max-w-full max-h-full object-contain"
+                />
+              </div>
+              <div class="min-w-0">
+                <p class="text-white font-bold text-sm leading-tight truncate">
+                  {tenant()?.name || "Store"}
+                </p>
+                <p class="text-slate-400 text-[11px] truncate">
+                  {`${tenant()?.city ? `${tenant()?.city} · ` : ""}${
+                    tenant()?.hasGst ? "GST Registered" : "Unregistered"
+                  }`}
+                </p>
+              </div>
             </div>
           </Show>
-          <div class="min-w-0">
-            <p class="text-white font-bold text-sm leading-tight truncate">
-              {isSuperAdmin() ? "Billease Platform" : tenant()?.name || "Billease"}
-            </p>
-              <p class="text-slate-400 text-[11px] truncate">
-                {isSuperAdmin()
-                  ? "Super Admin Console"
-                  : `${tenant()?.city ? `${tenant()?.city} · ` : ""}${
-                      tenant()?.hasGst ? "GST Registered" : "Unregistered"
-                    }`}
-              </p>
-            </div>
-          </div>
           <button
             type="button"
             onClick={() => props.onClose?.()}
