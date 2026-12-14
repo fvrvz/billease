@@ -73,6 +73,21 @@ export const Footer: Component = () => {
         {/* Bottom bar */}
         <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
           <p>© {new Date().getFullYear()} Billease Open Source. Apache-2.0 License.</p>
+          <a
+            href="https://fayso.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
+          >
+            <span>Powered by</span>
+            <img
+              src={`${import.meta.env.BASE_URL}fayso-logo-dark.svg`}
+              alt="FaySo"
+              width="72"
+              height="21"
+              class="h-4 w-auto"
+            />
+          </a>
           <p class="flex items-center gap-1">
             Engineered with <Heart class="w-3 h-3 text-rose-500 fill-rose-500" /> for Indian Retailers
           </p>
