@@ -1,0 +1,16 @@
+{
+  "name": "Billease",
+  "short_name": "Billease",
+  "description": "Indian Retail & Billing Management",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { Component } from "solid-js";
-import { Store, Github, Heart, ExternalLink } from "lucide-solid";
+import { Github, Heart, ExternalLink } from "lucide-solid";
 
 export const Footer: Component = () => {
   return (
@@ -9,12 +9,13 @@ export const Footer: Component = () => {
           {/* Brand info */}
           <div class="md:col-span-1 space-y-3">
             <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-600 to-emerald-400 p-0.5 flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0">
-                <div class="w-full h-full bg-slate-950 rounded-[6px] flex items-center justify-center">
-                  <Store class="w-4 h-4 text-emerald-400" />
-                </div>
-              </div>
-              <span class="text-lg font-black text-white">Billease</span>
+              <img
+                src={`${import.meta.env.BASE_URL}brands/billease-dark.svg`}
+                alt="Billease"
+                width="175"
+                height="40"
+                class="h-8 w-auto"
+              />
             </div>
             <p class="text-xs text-slate-400 leading-relaxed font-normal">
               High-speed, GST-ready retail POS & billing platform built for Indian kiranas, supermarkets, and pharmacies.
