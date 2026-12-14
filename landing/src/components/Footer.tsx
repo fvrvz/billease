@@ -1,5 +1,5 @@
 import { Component } from "solid-js";
-import { Store, Github, Heart, ExternalLink } from "lucide-solid";
+import { Github, Heart, ExternalLink } from "lucide-solid";
 
 export const Footer: Component = () => {
   return (
@@ -9,12 +9,13 @@ export const Footer: Component = () => {
           {/* Brand info */}
           <div class="md:col-span-1 space-y-3">
             <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-600 to-emerald-400 p-0.5 flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0">
-                <div class="w-full h-full bg-slate-950 rounded-[6px] flex items-center justify-center">
-                  <Store class="w-4 h-4 text-emerald-400" />
-                </div>
-              </div>
-              <span class="text-lg font-black text-white">Billease</span>
+              <img
+                src={`${import.meta.env.BASE_URL}brands/billease-dark.svg`}
+                alt="Billease"
+                width="175"
+                height="40"
+                class="h-8 w-auto"
+              />
             </div>
             <p class="text-xs text-slate-400 leading-relaxed font-normal">
               High-speed, GST-ready retail POS & billing platform built for Indian kiranas, supermarkets, and pharmacies.
@@ -72,6 +73,21 @@ export const Footer: Component = () => {
         {/* Bottom bar */}
         <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
           <p>© {new Date().getFullYear()} Billease Open Source. Apache-2.0 License.</p>
+          <a
+            href="https://fayso.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
+          >
+            <span>Powered by</span>
+            <img
+              src={`${import.meta.env.BASE_URL}fayso-logo-dark.svg`}
+              alt="FaySo"
+              width="72"
+              height="21"
+              class="h-4 w-auto"
+            />
+          </a>
           <p class="flex items-center gap-1">
             Engineered with <Heart class="w-3 h-3 text-rose-500 fill-rose-500" /> for Indian Retailers
           </p>

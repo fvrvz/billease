@@ -1,5 +1,5 @@
 import { Component, createSignal, createEffect, onCleanup, Show } from "solid-js";
-import { Menu, Store } from "lucide-solid";
+import { Menu } from "lucide-solid";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { LoginPage } from "./components/LoginPage";
 import { Sidebar } from "./components/Sidebar";
@@ -94,9 +94,11 @@ const AuthenticatedApp: Component = () => {
               <Menu class="w-5 h-5" />
             </button>
             <div class="flex items-center gap-2 min-w-0">
-              <div class="w-7 h-7 rounded-lg bg-emerald-500/20 flex items-center justify-center shrink-0">
-                <Store class="w-4 h-4 text-emerald-400" />
-              </div>
+              <img
+                src="/favicon.svg"
+                alt="Billease"
+                class="w-7 h-7 rounded-lg shrink-0"
+              />
               <span class="font-bold text-sm truncate">
                 {isSuperAdmin() ? "Billease Platform" : tenant()?.name || "Billease"}
               </span>
