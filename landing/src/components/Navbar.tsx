@@ -40,7 +40,7 @@ export const Navbar: Component<NavbarProps> = (props) => {
           {/* Brand */}
           <a href="#" class="flex min-w-0 items-center gap-2 group">
             <img
-              src="/brands/billease-dark.svg"
+              src={`${import.meta.env.BASE_URL}brands/billease-dark.svg`}
               alt="Billease"
               width="175"
               height="40"

@@ -210,7 +210,7 @@ export const ThermalReceiptModal: Component<ThermalReceiptModalProps> = (props) 
           {/* Header */}
           <div class="text-center space-y-1">
             <Show when={tenant()?.logoUrl}>
-              <img src={tenant()?.logoUrl} alt="Logo" class="w-12 h-12 mx-auto rounded object-cover mb-1" />
+              <img src={tenant()?.logoUrl} alt={tenant()?.name || "Store logo"} class="w-12 h-12 mx-auto rounded object-cover mb-1" />
             </Show>
             <h2 class="text-sm font-black uppercase tracking-wider">{tenant()?.name}</h2>
             <Show when={tenant()?.legalName}>
